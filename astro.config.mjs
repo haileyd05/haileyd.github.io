@@ -11,6 +11,9 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
+    ssr: {
+      noExternal: ['@keystatic/core', '@keystatic/astro', 'clsx'],
+    },
   },
   integrations: [react(), markdoc(), keystatic()],
   adapter: vercel(),

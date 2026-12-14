@@ -2,7 +2,7 @@ import { t as __exportAll } from "./rolldown-runtime_D3KUYPsf.mjs";
 import { t as createConsoleLogger } from "./console_ClfCadOL.mjs";
 import { G as UnsupportedImageFormat, K as AstroError, R as RemoteImageNotAllowed, T as MissingImageDimension, W as UnsupportedImageConversion, c as FailedToFetchRemoteImageDimensions, k as NoImageMetadata, m as IncompatibleDescriptorOptions, s as ExpectedImage, v as InvalidImageService, w as MissingGetFontFileRequestUrl, y as LocalImageUsedWrongly } from "./errors-data_Bu7LYtXB.mjs";
 import { d as joinPaths, m as removeQueryString, t as isRemoteAllowed, u as isRemotePath } from "./remote_CPXB2oTL.mjs";
-import "./compiler_Bbhn4fCH.mjs";
+import "./compiler_7fg1m0iz.mjs";
 import * as mime from "mrmime";
 // \0virtual:astro:logger
 var level = "info";
@@ -1358,7 +1358,7 @@ Function.prototype.toString.call(Object);
 var configuredImageService;
 async function getConfiguredImageService() {
 	if (!configuredImageService) {
-		const { default: service } = await import("./sharp_BIbUrjEp.mjs").catch((e) => {
+		const { default: service } = await import("./sharp_BIEreyM2.mjs").catch((e) => {
 			const error = new AstroError(InvalidImageService);
 			error.cause = e;
 			throw error;

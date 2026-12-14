@@ -1,4 +1,3 @@
-import { clsx } from "clsx";
 import { decodeBase64, decodeHex, encodeBase64, encodeHexUpperCase } from "@oslojs/encoding";
 import { B as ResponseSentError, E as MissingMediaQueryDirective, K as AstroError, M as NoMatchingRenderer, O as NoClientOnlyHint, P as OnlyResponseCanBeReturned, j as NoMatchingImport } from "./errors-data_Bu7LYtXB.mjs";
 // node_modules/@astrojs/runtime/dist/internal/core/csp/sources.js
@@ -253,6 +252,20 @@ function unescapeHTML(str) {
 }
 function isVNode(vnode) {
 	return vnode && typeof vnode === "object" && vnode["astro:jsx"];
+}
+// node_modules/clsx/dist/clsx.mjs
+function r(e) {
+	var t, f, n = "";
+	if ("string" == typeof e || "number" == typeof e) n += e;
+	else if ("object" == typeof e) if (Array.isArray(e)) {
+		var o = e.length;
+		for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+	} else for (f in e) e[f] && (n && (n += " "), n += f);
+	return n;
+}
+function clsx() {
+	for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+	return n;
 }
 // node_modules/@astrojs/runtime/dist/internal/server/render/util.js
 var voidElementNames = /^(area|base|br|col|command|embed|hr|img|input|keygen|link|meta|param|source|track|wbr)$/i;

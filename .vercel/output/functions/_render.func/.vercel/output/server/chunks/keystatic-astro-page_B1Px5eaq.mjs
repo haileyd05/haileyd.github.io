@@ -1,6 +1,6 @@
 import { t as __exportAll } from "./rolldown-runtime_D3KUYPsf.mjs";
-import "./compiler_Bbhn4fCH.mjs";
-import { r as renderComponent, u as renderTemplate } from "./server_B5YS2Pac.mjs";
+import "./compiler_7fg1m0iz.mjs";
+import { r as renderComponent, u as renderTemplate } from "./server_DdH69K45.mjs";
 import { K as AstroError, h as InvalidComponentArgs } from "./errors-data_Bu7LYtXB.mjs";
 // node_modules/@astrojs/runtime/dist/internal/server/astro-component.js
 function baseCreateComponent(cb, moduleId, propagation) {
