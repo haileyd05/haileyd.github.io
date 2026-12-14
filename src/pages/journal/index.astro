@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getJournalEntries, formatDisplayDate } from '../../lib/cms';
+
+const entries = await getJournalEntries();
+---
+
+<BaseLayout
+  title="Learning Journal — Hailey D."
+  description="Clinical reflections, acoustic notes, and ongoing learning in Speech-Language Pathology."
+>
+  <section class="max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-20">
+    <div class="max-w-2xl pb-12 border-b border-[#E6E2D8]">
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#636B4E]">
+        Field Notes &amp; Reflections
+      </p>
+      <h1 class="mt-3 font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#23281E]">
+        Learning Journal
+      </h1>
+      <p class="mt-4 text-base text-[#4A4943] leading-relaxed">
+        Short reflections on clinical rotations, augmentative communication, voice science, and
+        evidence-informed practice.
+      </p>
+    </div>
+
+    {
+      entries.length === 0 ? (
+        <div class="py-16 text-[#6E6B63] text-sm">
+          No journal entries yet. Add your first post in Keystatic under Learning Journal.
+        </div>
+      ) : (
+        <div class="divide-y divide-[#E6E2D8]">
+          {entries.map(({ slug, entry }) => (
+            <article class="reveal py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
+              <div class="md:col-span-3 flex flex-wrap md:flex-col items-center md:items-start gap-3 text-xs">
+                <time
+                  datetime={String(entry.publishedAt ?? '')}
+                  class="font-medium text-[#6E6B63]"
+                >
+                  {formatDisplayDate(entry.publishedAt)}
+                </time>
+                <span class="inline-flex items-center rounded-full border border-[#636B4E]/25 bg-[#EFECE4] px-3 py-1 text-xs font-medium text-[#586044]">
+                  {entry.tag}
+                </span>
+              </div>
+
+              <div class="md:col-span-9 space-y-3">
+                <h2 class="font-serif text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#23281E] leading-snug">
+                  <a
+                    href={`/journal/${slug}`}
+                    class="hover:text-[#636B4E] transition-colors"
+                  >
+                    {entry.title}
+                  </a>
+                </h2>
+
+                <p class="text-sm sm:text-base text-[#4A4943] leading-relaxed max-w-2xl">
+                  {entry.excerpt}
+                </p>
+
+                <div class="pt-1">
+                  <a
+                    href={`/journal/${slug}`}
+                    class="group inline-flex items-center gap-1.5 text-sm font-medium text-[#23281E] underline underline-offset-4 decoration-[#636B4E]/60 hover:text-[#636B4E] hover:decoration-[#636B4E] transition-colors"
+                  >
+                    <span>Read reflection</span>
+                    <span
+                      aria-hidden="true"
+                      class="transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

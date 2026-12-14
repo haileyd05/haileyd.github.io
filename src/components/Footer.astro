@@ -1,0 +1,23 @@
+---
+const footerLinks = [
+  { label: 'About', href: '/' },
+  { label: 'Journal', href: '/journal' },
+  { label: 'Resume', href: '/resume' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<footer class="border-t border-[#E6E2D8] bg-[#F9F7F3] mt-24">
+  <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#6E6B63]">
+    <p class="font-serif text-base text-[#23281E]">© 2026 Hailey D.</p>
+    <nav aria-label="Footer" class="flex flex-wrap items-center gap-6">
+      {
+        footerLinks.map((link) => (
+          <a href={link.href} class="hover:text-[#23281E] transition-colors">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>

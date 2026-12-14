@@ -1,16 +1,374 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHomepageData, getEducationEntries, getShowcaseEntries } from '../lib/cms';
+
+const homepage = await getHomepageData();
+const educationEntries = await getEducationEntries();
+const showcaseEntries = await getShowcaseEntries();
+
+const workCount = showcaseEntries.filter((item) => item.entry.category === 'work').length;
+const projectsCount = showcaseEntries.filter((item) => item.entry.category === 'projects').length;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Hailey D. — Speech-Language Pathology Portfolio">
+  <!-- 1. Hero Section -->
+  <section class="relative overflow-hidden bg-[#F9F7F3]">
+    <!-- Subtle editorial warm radial depth -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(ellipse 70% 60% at 78% 22%, rgba(239, 236, 228, 0.72), transparent 72%), radial-gradient(ellipse 55% 50% at 12% 85%, rgba(239, 236, 228, 0.45), transparent 70%);"
+    ></div>
+
+    <!-- Fine-line botanical sprig at bottom-left -->
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 180 180"
+      fill="none"
+      class="pointer-events-none absolute -bottom-2 -left-4 w-36 h-36 sm:w-44 sm:h-44 text-[#C8C3B8] opacity-75"
+    >
+      <path
+        d="M22 168C44 132 68 94 114 48"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+      />
+      <path
+        d="M52 124C36 116 28 100 32 84C48 90 58 105 52 124Z"
+        stroke="currentColor"
+        stroke-width="1.15"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M66 105C84 108 102 98 108 82C90 79 74 88 66 105Z"
+        stroke="currentColor"
+        stroke-width="1.15"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M84 82C69 72 64 56 70 40C85 48 92 64 84 82Z"
+        stroke="currentColor"
+        stroke-width="1.15"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M100 63C116 64 130 56 135 42C120 40 107 48 100 63Z"
+        stroke="currentColor"
+        stroke-width="1.15"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M114 48C121 36 128 28 138 22"
+        stroke="currentColor"
+        stroke-width="1.15"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <div class="relative max-w-5xl mx-auto px-6 pt-14 pb-24 md:pt-20 md:pb-32">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-14 items-center">
+        <!-- Left Column -->
+        <div class="md:col-span-7 space-y-6">
+          <div class="hero-enter hero-delay-1 border-b border-[#E6E2D8] pb-4">
+            <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#6E6B63]">
+              {homepage.eyebrow}
+            </p>
+          </div>
+
+          <h1 class="hero-enter hero-delay-2 font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold tracking-[-0.02em] text-[#23281E] leading-[1.06]">
+            {homepage.heroTitleMain}{' '}
+            <em class="italic font-normal text-[#636B4E]">
+              {homepage.heroTitleAccent}
+            </em>
+          </h1>
+
+          <p class="hero-enter hero-delay-3 text-base sm:text-[1.0625rem] text-[#4A4943] leading-[1.75] max-w-xl whitespace-pre-line">
+            {homepage.introText}
+          </p>
+
+          <div class="hero-enter hero-delay-4 pt-6 border-t border-[#E6E2D8] flex flex-wrap items-center gap-3.5">
+            <a
+              href="#education"
+              class="group inline-flex items-center gap-2 rounded-full bg-[#23281E] px-6 py-3 text-sm font-medium text-[#F9F7F3] shadow-xs transition-all duration-300 ease-out hover:bg-[#353C2E] hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <span>Education</span>
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </a>
+            <a
+              href="#work-projects"
+              data-activate-tab="work"
+              class="group inline-flex items-center gap-2 rounded-full border border-[#D4CFC3] bg-[#FCFBF9] px-6 py-3 text-sm font-medium text-[#23281E] transition-all duration-300 ease-out hover:border-[#23281E]/50 hover:bg-[#EFECE4]/60 hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <span>Work</span>
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Organic Backdrop + Portrait + Floating Quote Card -->
+        <div class="md:col-span-5 pb-6 md:pb-0">
+          <div class="relative max-w-sm md:max-w-none mx-auto">
+            <!-- Organic sand backdrop -->
+            <div
+              aria-hidden="true"
+              class="hero-enter-portrait hero-delay-portrait pointer-events-none absolute -top-3 -left-3 right-3 bottom-3 rounded-[2rem] bg-[#EFECE4]"
+            ></div>
+
+            <!-- Portrait frame -->
+            <div class="hero-enter-portrait hero-delay-portrait group relative aspect-[4/5] w-full rounded-2xl border border-[#E6E2D8] bg-[#EFECE4] overflow-hidden shadow-sm">
+              {
+                homepage.portraitImage ? (
+                  <img
+                    src={homepage.portraitImage}
+                    alt={homepage.portraitAlt}
+                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center text-[#6E6B63]">
+                    <span class="text-xs uppercase tracking-[0.2em] font-medium">
+                      Portrait
+                    </span>
+                    <p class="mt-2 text-sm text-[#6E6B63] max-w-[14rem]">
+                      Upload a portrait image in Keystatic under Homepage.
+                    </p>
+                  </div>
+                )
+              }
+            </div>
+
+            <!-- Floating Olive Quote Card -->
+            <aside
+              aria-label="Clinical philosophy quote"
+              class="hero-enter-quote hero-delay-quote absolute -bottom-5 -right-3 md:-right-6 z-10 max-w-[16.5rem] rounded-xl bg-[#636B4E] px-5 py-4 text-[#F9F7F3] shadow-lg shadow-[#23281E]/12"
+            >
+              <span
+                aria-hidden="true"
+                class="block font-serif text-3xl leading-none text-[#F9F7F3]/70 -mb-1"
+              >
+                “
+              </span>
+              <p class="font-serif text-lg leading-snug text-[#F9F7F3]">
+                {homepage.heroQuote}
+              </p>
+              <div aria-hidden="true" class="mt-3 h-px w-10 bg-[#F9F7F3]/45"></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Education Section -->
+  <section id="education" class="scroll-mt-24 border-t border-[#E6E2D8] bg-[#F9F7F3]">
+    <div class="max-w-5xl mx-auto px-6 py-20 md:py-24">
+      <div class="reveal mb-12 max-w-xl">
+        <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#636B4E]">
+          Academic Background
+        </p>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#23281E]">
+          Education
+        </h2>
+      </div>
+
+      <div class="space-y-6">
+        {
+          educationEntries.map(({ entry }) => (
+            <article class="reveal rounded-2xl border border-[#E6E2D8] bg-[#FCFBF9] p-6 sm:p-8 transition-colors hover:border-[#D4CFC3]">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#23281E]">
+                    {entry.degree}
+                  </h3>
+                  <p class="mt-1 text-sm sm:text-base text-[#4A4943]">
+                    {entry.institution} · {entry.location}
+                  </p>
+                </div>
+                <p class="text-sm font-medium text-[#6E6B63] shrink-0">
+                  {entry.period}
+                </p>
+              </div>
+
+              {entry.highlights && entry.highlights.length > 0 && (
+                <ul class="mt-5 space-y-2 border-t border-[#E6E2D8]/80 pt-5 text-sm sm:text-base text-[#4A4943]">
+                  {entry.highlights.map((highlight) => (
+                    <li class="flex items-start gap-2.5 leading-relaxed">
+                      <span
+                        aria-hidden="true"
+                        class="mt-2 h-1.5 w-1.5 rounded-full bg-[#636B4E] shrink-0"
+                      />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Work & Projects Section -->
+  <section id="work-projects" class="scroll-mt-24 border-t border-[#E6E2D8] bg-[#EFECE4]/40">
+    <div class="max-w-5xl mx-auto px-6 py-20 md:py-24">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#636B4E]">
+            Selected Experience
+          </p>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#23281E]">
+            Work &amp; Projects
+          </h2>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Filter experience by category"
+          class="inline-flex items-center rounded-full border border-[#D4CFC3] bg-[#FCFBF9] p-1 self-start sm:self-auto"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-work"
+            aria-selected="true"
+            aria-controls="showcase-grid"
+            data-tab="work"
+            class="showcase-tab rounded-full px-5 py-1.5 text-sm font-medium transition-colors bg-[#23281E] text-[#F9F7F3] cursor-pointer"
+          >
+            Work <span class="ml-1 text-xs opacity-75">({workCount})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-projects"
+            aria-selected="false"
+            aria-controls="showcase-grid"
+            data-tab="projects"
+            class="showcase-tab rounded-full px-5 py-1.5 text-sm font-medium transition-colors text-[#4A4943] hover:text-[#23281E] cursor-pointer"
+          >
+            Projects <span class="ml-1 text-xs opacity-75">({projectsCount})</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="showcase-grid"
+        role="tabpanel"
+        aria-labelledby="tab-work"
+        class="grid grid-cols-1 md:grid-cols-2 gap-6"
+      >
+        {
+          showcaseEntries.map(({ entry }) => {
+            const isInitialWork = entry.category === 'work';
+            return (
+              <article
+                data-category={entry.category}
+                class:list={[
+                  'showcase-card rounded-2xl border border-[#E6E2D8] bg-[#FCFBF9] p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-[#D4CFC3]',
+                  !isInitialWork && 'hidden',
+                ]}
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-4">
+                    <span class="text-xs font-medium uppercase tracking-[0.14em] text-[#636B4E]">
+                      {entry.role}
+                    </span>
+                    <span class="text-xs font-medium text-[#6E6B63] shrink-0">
+                      {entry.period}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-3 font-serif text-xl sm:text-2xl font-semibold text-[#23281E] leading-snug">
+                    {entry.title}
+                  </h3>
+
+                  <p class="mt-3 text-sm sm:text-[0.95rem] text-[#4A4943] leading-relaxed">
+                    {entry.summary}
+                  </p>
+                </div>
+
+                {entry.tags && entry.tags.length > 0 && (
+                  <ul class="mt-6 flex flex-wrap gap-2 pt-4 border-t border-[#E6E2D8]/80">
+                    {entry.tags.map((tag) => (
+                      <li class="rounded-full border border-[#E6E2D8] bg-[#EFECE4]/70 px-3 py-1 text-xs font-medium text-[#4A4943]">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const initShowcaseTabs = () => {
+      const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.showcase-tab'));
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.showcase-card'));
+      const panel = document.getElementById('showcase-grid');
+      if (tabs.length === 0 || cards.length === 0 || !panel) return;
+
+      const setActiveTab = (category: string) => {
+        tabs.forEach((tab) => {
+          const isSelected = tab.dataset.tab === category;
+          tab.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            tab.classList.add('bg-[#23281E]', 'text-[#F9F7F3]');
+            tab.classList.remove('text-[#4A4943]', 'hover:text-[#23281E]');
+            panel.setAttribute('aria-labelledby', tab.id);
+          } else {
+            tab.classList.remove('bg-[#23281E]', 'text-[#F9F7F3]');
+            tab.classList.add('text-[#4A4943]', 'hover:text-[#23281E]');
+          }
+        });
+
+        cards.forEach((card) => {
+          const matches = card.dataset.category === category;
+          card.classList.toggle('hidden', !matches);
+        });
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          if (tab.dataset.tab) {
+            setActiveTab(tab.dataset.tab);
+          }
+        });
+
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          const nextIndex =
+            event.key === 'ArrowRight'
+              ? (index + 1) % tabs.length
+              : (index - 1 + tabs.length) % tabs.length;
+          const nextTab = tabs[nextIndex];
+          nextTab.focus();
+          if (nextTab.dataset.tab) {
+            setActiveTab(nextTab.dataset.tab);
+          }
+        });
+      });
+
+      const workTrigger = document.querySelector<HTMLElement>('[data-activate-tab="work"]');
+      workTrigger?.addEventListener('click', () => {
+        setActiveTab('work');
+      });
+    };
+
+    initShowcaseTabs();
+  </script>
+</BaseLayout>

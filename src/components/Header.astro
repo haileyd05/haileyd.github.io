@@ -1,0 +1,43 @@
+---
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'About', href: '/', match: (p: string) => p === '/' },
+  { label: 'Journal', href: '/journal', match: (p: string) => p.startsWith('/journal') },
+  { label: 'Resume', href: '/resume', match: (p: string) => p.startsWith('/resume') },
+  { label: 'Contact', href: '/contact', match: (p: string) => p.startsWith('/contact') },
+];
+---
+
+<header class="sticky top-0 z-40 bg-[#F9F7F3]/90 backdrop-blur-sm border-b border-[#E6E2D8]">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+    <a
+      href="/"
+      class="font-serif text-2xl font-semibold tracking-tight text-[#23281E] hover:text-[#636B4E] transition-colors"
+    >
+      Hailey D.
+    </a>
+
+    <nav aria-label="Primary" class="flex items-center gap-6 sm:gap-8 text-sm">
+      {
+        navLinks.map((item) => {
+          const isActive = item.match(pathname);
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'transition-colors py-1',
+                isActive
+                  ? 'text-[#23281E] font-medium underline underline-offset-8 decoration-[#636B4E] decoration-2'
+                  : 'text-[#4A4943] hover:text-[#23281E]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>

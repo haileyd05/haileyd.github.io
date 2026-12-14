@@ -22,6 +22,21 @@ export default config({
           defaultValue: 'Hailey D. · 2027, USA',
           validation: { isRequired: true },
         }),
+        heroTitleMain: fields.text({
+          label: 'Hero Title (Main)',
+          defaultValue: 'Speech-Language Pathology,',
+          validation: { isRequired: true },
+        }),
+        heroTitleAccent: fields.text({
+          label: 'Hero Title (Italic Olive Accent)',
+          defaultValue: 'Clinical Practice & Human Communication.',
+          validation: { isRequired: true },
+        }),
+        heroQuote: fields.text({
+          label: 'Hero Floating Quote',
+          defaultValue: 'Communication is connection. Connection is everything.',
+          validation: { isRequired: true },
+        }),
         introText: fields.text({
           label: 'Intro Text',
           multiline: true,

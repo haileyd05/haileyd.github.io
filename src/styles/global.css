@@ -1,5 +1,102 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-canvas: #f9f7f3;
+  --color-surface: #fcfbf9;
+  --color-sand: #efece4;
+  --color-hairline: #e6e2d8;
+  --color-border-warm: #d4cfc3;
+  --color-ink: #23281e;
+  --color-ink-hover: #353c2e;
+  --color-ink-body: #4a4943;
+  --color-ink-muted: #6e6b63;
+  --color-olive: #636b4e;
+  --color-olive-dark: #586044;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero initial-load staggered entrance choreography */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPortraitReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroQuoteFloat {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-enter-portrait {
+  opacity: 0;
+  animation: heroPortraitReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-enter-quote {
+  opacity: 0;
+  animation: heroQuoteFloat 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 180ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 300ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 420ms;
+}
+
+.hero-delay-portrait {
+  animation-delay: 240ms;
+}
+
+.hero-delay-quote {
+  animation-delay: 540ms;
+}
+
 /* One-time scroll reveal (driven by IntersectionObserver in BaseLayout.astro) */
 .reveal {
   opacity: 0;
@@ -15,10 +112,135 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-portrait,
+  .hero-enter-quote {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    will-change: auto;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
     will-change: auto;
   }
+}
+
+/* Editorial typography for Markdoc journal articles */
+.prose-journal {
+  color: #4a4943;
+  line-height: 1.85;
+  font-size: 1.0625rem;
+}
+
+.prose-journal > * + * {
+  margin-top: 1.3em;
+}
+
+.prose-journal h2 {
+  color: #23281e;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin-top: 2.25em;
+  margin-bottom: 0.75em;
+}
+
+.prose-journal h3 {
+  color: #23281e;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+}
+
+.prose-journal ul,
+.prose-journal ol {
+  padding-left: 1.35rem;
+}
+
+.prose-journal ul {
+  list-style-type: disc;
+}
+
+.prose-journal ol {
+  list-style-type: decimal;
+}
+
+.prose-journal li + li {
+  margin-top: 0.5em;
+}
+
+.prose-journal li::marker {
+  color: #636b4e;
+}
+
+.prose-journal strong {
+  color: #23281e;
+  font-weight: 600;
+}
+
+.prose-journal a {
+  color: #23281e;
+  text-decoration: underline;
+  text-decoration-color: #636b4e;
+  text-underline-offset: 3px;
+}
+
+.prose-journal a:hover {
+  color: #586044;
+  text-decoration-color: #23281e;
+}
+
+.prose-journal blockquote {
+  border-left: 2px solid #636b4e;
+  padding-left: 1.15rem;
+  color: #4a4943;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+.prose-journal code {
+  background-color: #efece4;
+  border: 1px solid #e6e2d8;
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875em;
+  color: #23281e;
+}
+
+.prose-journal pre {
+  background-color: #23281e;
+  color: #f9f7f3;
+  border-radius: 0.625rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-journal pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-journal hr {
+  border: 0;
+  border-top: 1px solid #e6e2d8;
+  margin: 2rem 0;
 }

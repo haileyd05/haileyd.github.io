@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHomepageData } from '../lib/cms';
+
+const homepage = await getHomepageData();
+const resumeUrl = homepage.resumePdf || '/resume/hailey-d-resume-sample.pdf';
+---
+
+<BaseLayout
+  title="Resume — Hailey D."
+  description="Curriculum vitae and clinical practicum resume for Hailey D., Speech-Language Pathology."
+>
+  <section class="max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#E6E2D8]">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#636B4E]">
+          Curriculum Vitae
+        </p>
+        <h1 class="mt-2 font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#23281E]">
+          Resume
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={resumeUrl}
+          download
+          class="inline-flex items-center justify-center rounded-full bg-[#23281E] px-6 py-2.5 text-sm font-medium text-[#F9F7F3] hover:bg-[#353C2E] transition-colors"
+        >
+          Download PDF
+        </a>
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full border border-[#D4CFC3] bg-[#FCFBF9] px-5 py-2.5 text-sm font-medium text-[#23281E] hover:border-[#23281E]/50 hover:bg-[#EFECE4]/60 transition-colors"
+        >
+          Open PDF in new tab
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <iframe
+        src={resumeUrl}
+        title="Hailey D. Resume PDF"
+        class="w-full h-[75vh] rounded-lg border border-[#E6E2D8] bg-[#FCFBF9]"
+      >
+      </iframe>
+
+      <p class="mt-4 text-xs sm:text-sm text-[#6E6B63]">
+        On mobile or browsers without inline PDF preview,{' '}
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#23281E] underline underline-offset-4 decoration-[#636B4E] hover:text-[#586044]"
+        >
+          open the PDF directly
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</BaseLayout>
