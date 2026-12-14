@@ -1,5 +1,5 @@
 import { D as MissingSharp, G as UnsupportedImageFormat, K as AstroError, k as NoImageMetadata } from "./errors-data_Bu7LYtXB.mjs";
-import { a as resolveDefaultOutputFormat, i as detector, n as baseService, r as parseQuality } from "./generic_DnsESSoD.mjs";
+import { a as resolveDefaultOutputFormat, i as detector, n as baseService, r as parseQuality } from "./generic_dJofQRUO.mjs";
 // node_modules/astro/dist/assets/services/sharp.js
 var sharp;
 var qualityTable = {
@@ -45,7 +45,7 @@ function resolveSharpEncoderOptions(transform, inputFormat, serviceConfig = {}) 
 async function loadSharp() {
 	let sharpImport;
 	try {
-		sharpImport = (await import("sharp")).default;
+		sharpImport = (await import("./dist_IEeUuKU0.mjs")).default;
 	} catch (cause) {
 		throw new AstroError(MissingSharp, { cause });
 	}

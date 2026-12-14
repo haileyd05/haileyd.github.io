@@ -12,7 +12,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     ssr: {
-      noExternal: ['@keystatic/core', '@keystatic/astro', 'clsx'],
+      noExternal: true,
     },
   },
   integrations: [react(), markdoc(), keystatic()],
